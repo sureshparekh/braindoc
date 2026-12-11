@@ -1,0 +1,3 @@
+galaxy     log NII/Ha log OIII/Hb   BPT  treatment    tau  <20 Myr  AGN light
+starburst       -0.60       -0.47    SF  FC          1.00    11.3%       0.0%
+Seyfert 2        0.01        1.05    Sy  NC          0.33     0.0%      24.7%

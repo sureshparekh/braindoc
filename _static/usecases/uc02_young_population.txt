@@ -1,0 +1,6 @@
+galaxy           young light fitted <20 Myr  f_neb (truth)   tau  treatment  BPT
+starburst                12%          12.3%   0.7%    0.7%  1.00  FC         SF
+small burst               3%           3.5%   0.2%    0.2%  1.00  FC         SF
+no young stars            0%           0.0%   0.0%    0.0%  0.99  FC         SF
+
+espop on the starburst: 9.7% of the light in stars < 20 Myr, A_V = 0.358 (truth 0.30)

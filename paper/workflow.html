@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>How BRAIN is built · BRAIN documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/fonts/fonts.css?v=270d326a" />
+    <link rel="stylesheet" type="text/css" href="../_static/brain.css?v=46aa853c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-brain.css?v=a97f3c42" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=a12e3537"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The mock data" href="mock-fits.html" />
+    <link rel="prev" title="From the paper" href="index.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* the theme before the first paint: the reader's choice, else the system */
+  (function () {
+    try {
+      var t = localStorage.getItem("brain-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" type="image/png" href="../_static/favicon.png">
+  </head><body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+    </button>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../_static/brain-logo.png" alt="BRAIN" width="103" height="96">
+      <span class="brand-docs">Docs</span>
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="../start/index.html">Get started</a>
+    <a class="tab" href="../gui/index.html">Interface</a>
+    <a class="tab" href="../python/index.html">Python</a>
+    <a class="tab" href="../tutorials/index.html">Tutorials</a>
+    <a class="tab" href="../science/index.html">Science</a>
+    <a class="tab" href="../reference/index.html">Reference</a>
+    <a class="tab" href="../about.html">About</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="search-btn" type="button" data-search-open aria-label="Search the documentation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span class="search-label">Search</span>
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </button>
+    <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Colour theme: follows the system">
+      <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+      <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="gh-btn" href="https://github.com/sureshparekh/braindoc" aria-label="The documentation on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="frame">
+  <aside class="sidebar" data-sidebar aria-label="Pages of this section">
+    <nav>
+      <div class="sidebar-tabs">
+        <a class="sidebar-tab" href="../start/index.html">Get started</a>
+        <a class="sidebar-tab" href="../gui/index.html">Interface</a>
+        <a class="sidebar-tab" href="../python/index.html">Python</a>
+        <a class="sidebar-tab" href="../tutorials/index.html">Tutorials</a>
+        <a class="sidebar-tab" href="../science/index.html">Science</a>
+        <a class="sidebar-tab" href="../reference/index.html">Reference</a>
+        <a class="sidebar-tab" href="../about.html">About</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+  <main id="main" class="page">
+    <article class="article">
+      <div class="body" role="main">
+        <section class="tex2jax_ignore mathjax_ignore" id="how-brain-is-built">
+<h1>How BRAIN is built<a class="headerlink" href="#how-brain-is-built" title="Link to this heading">#</a></h1>
+<figure class="align-default" id="id1">
+<img alt="The workflow of BRAIN, from the data, the settings and the template library to the output files." src="../_images/brain_flow.png" />
+<figcaption>
+<p><span class="caption-text">The workflow of BRAIN (Fig. 1 of the paper).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="the-package">
+<h2>The package<a class="headerlink" href="#the-package" title="Link to this heading">#</a></h2>
+<p>BRAIN is the Python package <code class="docutils literal notranslate"><span class="pre">brainsp</span></code>. It needs Python 3.10 or newer, JAX, NumPy, SciPy, Astropy, Matplotlib, PyYAML and, for the desktop application, PySide6. The Python interface, the command line and the desktop application build the same run. A run is described by a <a class="reference internal" href="../reference/generated/brainsp.Settings.html#brainsp.Settings" title="brainsp.Settings"><code class="xref py py-class docutils literal notranslate"><span class="pre">Settings</span></code></a> object, which holds the configuration of a fit with its defaults and can be exported as a single Python script to run elsewhere, for example on a server (<a class="reference internal" href="../functions/write_script.html"><span class="std std-doc">brainsp.write_script</span></a>). The main tasks:</p>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Python</p></th>
+<th class="head"><p>Command line</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fit a spectrum</p></td>
+<td><p><a class="reference internal" href="../functions/fit_spectrum.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fit_spectrum</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">fit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>fit a sample of spectra</p></td>
+<td><p><a class="reference internal" href="../functions/fit_spectra.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fit_spectra</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">fit</span> <span class="pre">*.txt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>fit datacubes</p></td>
+<td><p><a class="reference internal" href="../functions/fit_cube.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fit_cube</span></code></span></a>, <a class="reference internal" href="../functions/CubePipeline.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">CubePipeline</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">cube</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>describe the settings</p></td>
+<td><p><a class="reference internal" href="../functions/Settings.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">Settings.describe</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">settings</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>choose the processor</p></td>
+<td><p><a class="reference internal" href="../functions/set_device.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">set_device</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--device</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>register a library of SSPs</p></td>
+<td><p><a class="reference internal" href="../functions/libraries.register.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libraries.register</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">libraries</span> <span class="pre">add</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>prepare a library from published models</p></td>
+<td><p><a class="reference internal" href="../functions/libraries.from_maraston.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libraries.from_maraston</span></code></span></a>, <a class="reference internal" href="../functions/libraries.build.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libraries.build</span></code></span></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>read a fitted spectrum</p></td>
+<td><p><a class="reference internal" href="../functions/read_result.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">read_result</span></code></span></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>read a megacube</p></td>
+<td><p><a class="reference internal" href="../functions/read_megacube.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">read_megacube</span></code></span></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>draw a figure</p></td>
+<td><p><a class="reference internal" href="../functions/index.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">plots</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">plot</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>write a run as one script</p></td>
+<td><p><a class="reference internal" href="../functions/write_script.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">write_script</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">init</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>write the mock data</p></td>
+<td><p><a class="reference internal" href="../functions/mock.write_examples.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">mock.write_examples</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">examples</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>check the installation</p></td>
+<td><p><a class="reference internal" href="../functions/selftest.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">selftest</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">selftest</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>open the desktop application</p></td>
+<td><p><a class="reference internal" href="../functions/gui.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">gui</span></code></span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">gui</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="the-compiled-fit">
+<h2>The compiled fit<a class="headerlink" href="#the-compiled-fit" title="Link to this heading">#</a></h2>
+<p>The numerical core (the forward model, the non-negative least-squares solver, the Levenberg–Marquardt loop and the Jacobian) is written as pure functions in JAX. JAX does not execute them line by line, as Python does. At the first call it traces each function with abstract arrays of the given shapes and types, records the sequence of array operations, and passes it to the XLA compiler, which fuses the operations and generates machine code for the processor in use: vectorised instructions on a CPU, kernels on a GPU. The same source therefore runs on either processor, with no separate implementation. <code class="docutils literal notranslate"><span class="pre">vmap</span></code> maps the fit of one spectrum over many, so that a batch of spectra or spaxels runs as one compiled program, and every loop has a fixed maximum length, so that spectra converging at different iterations stay in the same program. JAX compiles once per problem size (pixels, templates, lines and mode); BRAIN caches the compiled functions and the resampled templates on disk, so that later runs load them in about 0.5 s.</p>
+</section>
+<section id="cpus-and-gpus">
+<h2>CPUs and GPUs<a class="headerlink" href="#cpus-and-gpus" title="Link to this heading">#</a></h2>
+<p>The processor is chosen before the first fit, since JAX selects its device once per process; importing <code class="docutils literal notranslate"><span class="pre">brainsp</span></code> does not start JAX. By default (<code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>) a GPU is used when JAX finds one, and the CPU otherwise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">brainsp</span>
+<span class="n">brainsp</span><span class="o">.</span><span class="n">set_device</span><span class="p">(</span><span class="s2">&quot;gpu&quot;</span><span class="p">)</span>      <span class="c1"># or &quot;cpu&quot;</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">brainsp</span><span class="o">.</span><span class="n">fit_spectrum</span><span class="p">(</span><span class="s2">&quot;galaxy.txt&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brainsp<span class="w"> </span>cube<span class="w"> </span>galaxy.fits<span class="w"> </span>--redshift<span class="w"> </span><span class="m">0</span>.02<span class="w"> </span>--device<span class="w"> </span>cpu<span class="w"> </span>--set<span class="w"> </span><span class="nv">cpu_workers</span><span class="o">=</span><span class="m">16</span>
+</pre></div>
+</div>
+<p><strong>On a CPU</strong>, a single process cannot use many cores efficiently for this problem, so BRAIN starts worker processes, one per physical core and each pinned to its core, which stay alive from one datacube to the next and receive spaxels in small chunks as they become free. By default BRAIN uses every core the process may run on except two, which are left to the system, and no more workers than the free memory allows at 1.2 GB each; <code class="docutils literal notranslate"><span class="pre">cpu_workers</span></code> sets the number explicitly.</p>
+<p><strong>On a GPU</strong>, the spaxels pass through a queue of lanes, each holding one spaxel, and a spaxel that has converged leaves its lane to the next. By default there are two lanes per streaming multiprocessor, rounded to a power of two, but never more than the card’s memory holds: the memory of one lane is estimated from the numbers of pixels, templates and parameters, and the lanes are limited to the card’s memory minus 2 GB. When several fits share a GPU, each gets an equal share of 90 per cent of its memory. With several GPUs the datacubes are distributed among them, each on its own process, or the spaxels of one cube are split among them.</p>
+<p>Fits on a CPU and on a GPU agree to <span class="math notranslate nohighlight">\(10^{-5}\)</span> in every product, and megacubes produced by several GPUs are identical, bit for bit, to those of a sequential run. <a class="reference internal" href="../python/devices.html"><span class="std std-doc">CPUs and GPUs</span></a> gives the details.</p>
+</section>
+<section id="measured-times">
+<h2>Measured times<a class="headerlink" href="#measured-times" title="Link to this heading">#</a></h2>
+<p>Times once JAX has compiled the fit (as for every fit after the first of a given size, and for every spaxel of a datacube), for the complete fit with every step of the workflow, without reading the data and writing the results, on one workstation: an AMD Threadripper 2990WX with 32 workers and an NVIDIA RTX 3060 (12 GB). The mock cube is the one of <a class="reference internal" href="mock-fits.html"><span class="std std-doc">The mock data</span></a>; the JWST cube is the NIRSpec IFU cube of NGC 3884, 1386 spaxels, fitted with 57 templates. These are the measurements made for the paper; the home page gives a later measurement with a different set-up.</p>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Task</p></th>
+<th class="head text-right"><p>CPU</p></th>
+<th class="head text-right"><p>GPU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spop</span></code></p></td>
+<td><p>one spectrum</p></td>
+<td class="text-right"><p>0.85 s</p></td>
+<td class="text-right"><p>0.17 s</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>mock cube, per spaxel</p></td>
+<td class="text-right"><p>112 ms</p></td>
+<td class="text-right"><p>107 ms</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>mock cube, 172 spaxels</p></td>
+<td class="text-right"><p>19 s</p></td>
+<td class="text-right"><p>18 s</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>JWST cube, per spaxel</p></td>
+<td class="text-right"><p>29 ms</p></td>
+<td class="text-right"><p>43 ms</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>JWST cube, 1386 spaxels</p></td>
+<td class="text-right"><p>41 s</p></td>
+<td class="text-right"><p>60 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">espop</span></code></p></td>
+<td><p>one spectrum</p></td>
+<td class="text-right"><p>2.9 s</p></td>
+<td class="text-right"><p>0.77 s</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>mock cube, per spaxel</p></td>
+<td class="text-right"><p>312 ms</p></td>
+<td class="text-right"><p>326 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>mock cube, 172 spaxels</p></td>
+<td class="text-right"><p>54 s</p></td>
+<td class="text-right"><p>56 s</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>JWST cube, per spaxel</p></td>
+<td class="text-right"><p>87 ms</p></td>
+<td class="text-right"><p>128 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>JWST cube, 1386 spaxels</p></td>
+<td class="text-right"><p>120 s</p></td>
+<td class="text-right"><p>178 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nespop</span></code></p></td>
+<td><p>one spectrum</p></td>
+<td class="text-right"><p>3.4 s</p></td>
+<td class="text-right"><p>0.97 s</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>mock cube, per spaxel</p></td>
+<td class="text-right"><p>405 ms</p></td>
+<td class="text-right"><p>420 ms</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>mock cube, 172 spaxels</p></td>
+<td class="text-right"><p>70 s</p></td>
+<td class="text-right"><p>72 s</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>JWST cube, per spaxel</p></td>
+<td class="text-right"><p>88 ms</p></td>
+<td class="text-right"><p>129 ms</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>JWST cube, 1386 spaxels</p></td>
+<td class="text-right"><p>121 s</p></td>
+<td class="text-right"><p>179 s</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>For single spectra the GPU is four to five times faster than the CPU, while for datacubes the 32 CPU workers match or beat it. A single spectrum runs on one CPU core but uses the whole GPU, whereas a datacube occupies every CPU worker and every GPU lane, so its time is set by each processor’s double-precision throughput: about 0.2 TFLOPS for the RTX 3060 and 0.75 TFLOPS for the 2990WX. GPUs with a higher double-precision throughput are expected to fit datacubes proportionally faster.</p>
+</section>
+<section id="from-data-to-megacube">
+<h2>From data to megacube<a class="headerlink" href="#from-data-to-megacube" title="Link to this heading">#</a></h2>
+<p>A datacube passes through optional preparation stages, in a fixed order: Galactic dereddening and redshift, spatial binning, resolution matching, resampling, a spatial Butterworth filter, S/N masks and wavelength masks (<a class="reference internal" href="../python/prefit.html"><span class="std std-doc">Pre-fitting stages</span></a>). The selected spaxels are then fitted, and the results are written as a megacube in the format of Riffel et al. (2023): a FITS file with the population, kinematic, extinction and emission-line maps, the observed, synthetic, stellar and nebular cubes, the S/N masks, the line diagnostics and an error map for every quantity, together with the settings used (<a class="reference internal" href="../reference/megacube-files.html"><span class="std std-doc">Megacube files</span></a>). A run that is stopped never leaves a truncated file under the name of a finished one.</p>
+</section>
+<section id="template-libraries">
+<h2>Template libraries<a class="headerlink" href="#template-libraries" title="Link to this heading">#</a></h2>
+<p>Any library of SSPs can be used. A library is a folder of SSP spectra with a base file listing, for each, the file name, age, metallicity, name and the fraction of the initial mass still in stars (<a class="reference internal" href="../python/libraries.html"><span class="std std-doc">Template libraries</span></a>). It is given to a fit by its folder and base file, or registered once under a name, after which the command line and the desktop application list it and build the age and metallicity choices from it; ranges of age and metallicity select part of it, and the whole library is used by default. BRAIN also provides the code to prepare a library from SSP spectra as their authors distribute them. The nebular mode needs a library whose spectra extend below the Lyman limit (911.76 Å): BRAIN checks the files and stops with a message when they do not, since the ionising photons, and with them the nebular continuum, could not be computed. The examples use BasesGM (84 SSPs from González Delgado et al. 2005 and Vazdekis et al. 2010), M13 (47 SSPs of 10 Myr to 13 Gyr and <span class="math notranslate nohighlight">\(Z\)</span> = 0.001–0.04, reaching the infrared; Maraston 2005, 2013) and, for the nebular mode, BC03 (Bruzual &amp; Charlot 2003).</p>
+</section>
+<section id="tests">
+<h2>Tests<a class="headerlink" href="#tests" title="Link to this heading">#</a></h2>
+<p>A self-test (<code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">selftest</span></code>, <a class="reference internal" href="../functions/selftest.html"><span class="std std-doc">brainsp.selftest</span></a>) builds the mock spectra and the mock datacube, fits them on the chosen device and checks the recovered quantities against the truth in about two minutes. A test suite of over 300 tests checks, among others, that the CPU workers reproduce the single-process fit, that the Jacobian is exact, the physics of the nebular continuum and the format of the megacube.</p>
+</section>
+</section>
+
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><span></span>
+      </nav>
+      <footer class="page-foot">
+        <p>BRAIN · Suresh Parekh, UFRGS (<a href="https://www.if.ufrgs.br/~riffel/saffary/index.html">SAFFARY group</a>) · Last built 10 December 2026</p>
+      </footer>
+    </article>
+    <aside class="onpage" aria-label="On this page">
+      <p class="onpage-title">On this page</p>
+      <ul data-onpage></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="search-modal" data-search-modal hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" data-search-input>
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" data-search-results></ul>
+    <p class="search-hint" data-search-hint>Type to search page titles, section headings and words.</p>
+  </div>
+</div>
+<script>window.BRAIN_TABS = {"start/": "Get started", "gui/": "Interface", "python/": "Python", "tutorials/": "Tutorials", "science/": "Science", "reference/": "Reference", "about": "About" };</script>
+<script>window.BRAIN_ROOT = "../"; window.BRAIN_SEARCH_INDEX = "../searchindex.js"; window.BRAIN_SEARCH_PAGE = "../search.html";</script>
+<script src="../_static/brain.js?v=6be4cd74" defer></script>
+  </body>
+</html>

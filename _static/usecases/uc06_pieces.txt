@@ -1,0 +1,8 @@
+Galactic correction at [3800 4840 5880 6920 7960 9000] A: [1.2426 1.1819 1.1415 1.115  1.0899 1.0707]
+CCM   k(lambda) = [2.664 3.185 1.557 1.164 0.818 0.114]
+CAL   k(lambda) = [2.552 2.093 1.472 1.135 0.821 0.091]
+GD1   k(lambda) = [4.814 3.139 1.694 1.217 0.792 0.016]
+GD24  k(lambda) = [4.428 2.885 1.51  1.2   0.907 0.062]
+[N II] BPT: ['SF', 'composite', 'LINER', 'Seyfert']
+[S II] BPT: ['SF', 'SF', 'LINER', 'Seyfert']
+WHAN      : ['SF', 'strong AGN', 'retired', 'strong AGN']

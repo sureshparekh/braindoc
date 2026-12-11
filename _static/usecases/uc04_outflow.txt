@@ -1,0 +1,14 @@
+--- narrow only
+  group    0: v =    -0.3 km/s, sigma =   88.4 km/s
+  group    1: v =     0.5 km/s, sigma =   88.3 km/s
+  Halpha_6563      in extra components:  0.0% of its flux
+  [O III]_Doublet  in extra components:  0.0% of its flux
+--- narrow + outflow
+  group    0: v =    -0.3 km/s, sigma =   88.2 km/s
+  group    1: v =     0.4 km/s, sigma =   88.5 km/s
+  group  0#2: v =  -403.7 km/s, sigma =  449.3 km/s
+  group  1#2: v =  -402.7 km/s, sigma =  452.9 km/s
+  Halpha_6563      in extra components: 29.6% of its flux
+  [O III]_Doublet  in extra components: 29.8% of its flux
+
+truth: narrow v = 0, sigma = 90 km/s; wing v = -400, sigma = 450 km/s, 29.8% of every line's flux

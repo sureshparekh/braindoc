@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Template libraries · BRAIN documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/fonts/fonts.css?v=270d326a" />
+    <link rel="stylesheet" type="text/css" href="../_static/brain.css?v=46aa853c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-brain.css?v=a97f3c42" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=a12e3537"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Mock data" href="mock.html" />
+    <link rel="prev" title="Wavelength masks" href="masks.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* the theme before the first paint: the reader's choice, else the system */
+  (function () {
+    try {
+      var t = localStorage.getItem("brain-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" type="image/png" href="../_static/favicon.png">
+  </head><body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+    </button>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../_static/brain-logo.png" alt="BRAIN" width="103" height="96">
+      <span class="brand-docs">Docs</span>
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="../start/index.html">Get started</a>
+    <a class="tab" href="../gui/index.html">Interface</a>
+    <a class="tab is-active" href="index.html">Python</a>
+    <a class="tab" href="../tutorials/index.html">Tutorials</a>
+    <a class="tab" href="../science/index.html">Science</a>
+    <a class="tab" href="../reference/index.html">Reference</a>
+    <a class="tab" href="../about.html">About</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="search-btn" type="button" data-search-open aria-label="Search the documentation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span class="search-label">Search</span>
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </button>
+    <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Colour theme: follows the system">
+      <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+      <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="gh-btn" href="https://github.com/sureshparekh/braindoc" aria-label="The documentation on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="frame">
+  <aside class="sidebar" data-sidebar aria-label="Pages of this section">
+    <nav>
+      <div class="sidebar-tabs">
+        <a class="sidebar-tab" href="../start/index.html">Get started</a>
+        <a class="sidebar-tab" href="../gui/index.html">Interface</a>
+        <a class="sidebar-tab is-active" href="index.html">Python</a>
+        <a class="sidebar-tab" href="../tutorials/index.html">Tutorials</a>
+        <a class="sidebar-tab" href="../science/index.html">Science</a>
+        <a class="sidebar-tab" href="../reference/index.html">Reference</a>
+        <a class="sidebar-tab" href="../about.html">About</a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-group-title">The library</p>
+        <ul>
+          <li><a class="nav-link" href="index.html">The Python library</a></li>
+          <li><a class="nav-link" href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-group-title">Spectra</p>
+        <ul>
+          <li><a class="nav-link" href="spectrum.html">Fitting one spectrum</a></li>
+          <li><a class="nav-link" href="spectra.html">Fitting many spectra</a></li>
+          <li><a class="nav-link" href="corrections.html">Corrections before the fit</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-group-title">Datacubes</p>
+        <ul>
+          <li><a class="nav-link" href="cube.html">Fitting a datacube</a></li>
+          <li><a class="nav-link" href="prefit.html">Pre-fitting stages</a></li>
+          <li><a class="nav-link" href="campaigns.html">Many datacubes</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-group-title">Results</p>
+        <ul>
+          <li><a class="nav-link" href="results.html">Reading a spectrum’s results</a></li>
+          <li><a class="nav-link" href="megacube.html">Reading a megacube</a></li>
+          <li><a class="nav-link" href="plots.html">Plots</a></li>
+          <li><a class="nav-link" href="uncertainties.html">Uncertainties</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <p class="nav-group-title">Tools</p>
+        <ul>
+          <li><a class="nav-link" href="masks.html">Wavelength masks</a></li>
+          <li><a class="nav-link is-active" href="#" aria-current="page">Template libraries</a></li>
+          <li><a class="nav-link" href="mock.html">Mock data</a></li>
+          <li><a class="nav-link" href="scripts.html">A run as one file</a></li>
+          <li><a class="nav-link" href="devices.html">CPUs and GPUs</a></li>
+          <li><a class="nav-link" href="cli.html">The command line</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+  <main id="main" class="page">
+    <article class="article">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Python</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Tools</span>
+      </nav>
+      <div class="body" role="main">
+        <section class="tex2jax_ignore mathjax_ignore" id="template-libraries">
+<h1>Template libraries<a class="headerlink" href="#template-libraries" title="Link to this heading">#</a></h1>
+<p>A template library is a folder of simple stellar population (SSP) spectra and a <strong>base file</strong> that lists them. BRAIN fits a galaxy as a non-negative mixture of the library’s templates, so the library decides what a fit can say: its ages, its metallicities, its wavelength range and resolution, and whether it reaches the ionising ultraviolet.</p>
+<p>The models are their authors’ work and are not part of BRAIN. BRAIN gives you the code to turn the models, as their authors distribute them, into a library it reads, and to use any set of SSPs you already have.</p>
+<section id="use-your-own-ssps">
+<h2>Use your own SSPs<a class="headerlink" href="#use-your-own-ssps" title="Link to this heading">#</a></h2>
+<p>Any folder of SSP spectra works, with a base file in the layout of STARLIGHT (Cid Fernandes et al. 2005), whose first line is the number of templates:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>84   [N_base]
+bc03_t1e6_z019.dat    1.0e+06   0.019   t1e6_z019    1.000   0   0.0
+bc03_t1e7_z019.dat    1.0e+07   0.019   t1e7_z019    0.886   0   0.0
+...
+</pre></div>
+</div>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FILENAME</span></code></p></td>
+<td><p>the template file, in the SSP folder</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AGE_YR</span></code></p></td>
+<td><p>age, years</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Z</span></code></p></td>
+<td><p>metallicity, mass fraction (0.02 is about solar)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SHORT_NAME</span></code></p></td>
+<td><p>the name used in outputs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MSTARS</span></code></p></td>
+<td><p>the fraction of the initial mass still in stars at that age; turns light fractions into masses</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">YAV_FLAG</span></code></p></td>
+<td><p>1 gives the template the extra extinction <span class="math notranslate nohighlight">\(Y_V\)</span> of <code class="docutils literal notranslate"><span class="pre">young_extra_dust_range</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A/FE</span></code></p></td>
+<td><p>read and ignored</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KIND</span></code> (optional, 8th)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssp</span></code> (default), or <code class="docutils literal notranslate"><span class="pre">powerlaw</span></code> / <code class="docutils literal notranslate"><span class="pre">blackbody</span></code> for a component that carries light but no mass</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each template file holds two columns: wavelength in Å (rest frame) and flux per unit wavelength. BRAIN’s own <code class="docutils literal notranslate"><span class="pre">CATALOGUE.txt</span></code> layout (<code class="docutils literal notranslate"><span class="pre">AGE_YR</span> <span class="pre">Z</span> <span class="pre">FILENAME</span> <span class="pre">SHORT_NAME</span> <span class="pre">MSTARS</span> <span class="pre">KIND</span></code>) is read as well; the two are told apart line by line.</p>
+<p>Give the folder and the base file to a fit, and choose part of the library by range if you want to; without a range, every template the file lists is used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">brainsp</span><span class="o">.</span><span class="n">fit_spectrum</span><span class="p">(</span><span class="s2">&quot;galaxy.spec&quot;</span><span class="p">,</span>
+                         <span class="n">base_folder</span><span class="o">=</span><span class="s2">&quot;/data/my_ssps&quot;</span><span class="p">,</span> <span class="n">base_file</span><span class="o">=</span><span class="s2">&quot;Base.my_ssps&quot;</span><span class="p">,</span>
+                         <span class="n">age_range</span><span class="o">=</span><span class="p">[</span><span class="mf">1e7</span><span class="p">,</span> <span class="mf">1.3e10</span><span class="p">],</span> <span class="n">metallicity_range</span><span class="o">=</span><span class="p">[</span><span class="mf">0.004</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brainsp<span class="w"> </span>fit<span class="w"> </span>galaxy.spec<span class="w"> </span>--models<span class="w"> </span>/data/my_ssps<span class="w"> </span>--base-file<span class="w"> </span>Base.my_ssps<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ages<span class="w"> </span>1e7<span class="w"> </span><span class="m">1</span>.3e10<span class="w"> </span>--metallicities<span class="w"> </span><span class="m">0</span>.004<span class="w"> </span><span class="m">0</span>.03
+</pre></div>
+</div>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Command line</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_folder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--models</span></code></p></td>
+<td><p>the folder of the SSP spectra, or a library’s name</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_file</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--base-file</span></code></p></td>
+<td><p>the base file: a path, or a name inside the folder; <code class="docutils literal notranslate"><span class="pre">CATALOGUE.txt</span></code> when empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">age_range</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--ages</span> <span class="pre">LO</span> <span class="pre">HI</span></code></p></td>
+<td><p>use the ages in this range, in years</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">metallicity_range</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--metallicities</span> <span class="pre">LO</span> <span class="pre">HI</span></code></p></td>
+<td><p>use the metallicities in this range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ages</span></code>, <code class="docutils literal notranslate"><span class="pre">metallicities</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">ages=[...]</span></code></p></td>
+<td><p>or name the exact values; <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> by default</p></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="register-a-library-once">
+<h2>Register a library once<a class="headerlink" href="#register-a-library-once" title="Link to this heading">#</a></h2>
+<p>A library you use often can be registered under a name. It is read where it is, never copied, and from then on the name works everywhere: in the settings, on the command line, and in the <strong>Library</strong> menu of the desktop application, which builds its age and metallicity sliders from the base file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">brainsp</span><span class="w"> </span><span class="kn">import</span> <span class="n">libraries</span>
+<span class="n">libraries</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">&quot;/data/my_ssps&quot;</span><span class="p">,</span> <span class="s2">&quot;Base.my_ssps&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;MySSPs&quot;</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">brainsp</span><span class="o">.</span><span class="n">fit_spectrum</span><span class="p">(</span><span class="s2">&quot;galaxy.spec&quot;</span><span class="p">,</span> <span class="n">base_folder</span><span class="o">=</span><span class="s2">&quot;MySSPs&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brainsp<span class="w"> </span>libraries<span class="w"> </span>add<span class="w"> </span>/data/my_ssps<span class="w"> </span>Base.my_ssps<span class="w"> </span>--name<span class="w"> </span>MySSPs
+brainsp<span class="w"> </span>fit<span class="w"> </span>galaxy.spec<span class="w"> </span>--models<span class="w"> </span>MySSPs
+brainsp<span class="w"> </span>libraries<span class="w"> </span>remove<span class="w"> </span>MySSPs<span class="w">          </span><span class="c1"># forgets the name, keeps the files</span>
+</pre></div>
+</div>
+<p>In the desktop application, <strong>Add models…</strong> next to the Library menu asks for the folder and then for the base file, checks that every file it lists exists, and selects the new library (<a class="reference internal" href="../gui/model.html"><span class="std std-doc">The model panel</span></a>). Registrations are kept in <code class="docutils literal notranslate"><span class="pre">~/.brainsp/libraries.yaml</span></code>.</p>
+</section>
+<section id="prepare-a-library-from-the-published-models">
+<h2>Prepare a library from the published models<a class="headerlink" href="#prepare-a-library-from-the-published-models" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/modules/brainsp.libraries.html#brainsp.libraries.build" title="brainsp.libraries.build"><code class="xref py py-func docutils literal notranslate"><span class="pre">build()</span></code></a> writes any set of SSP spectra as a library, one file per SSP and a STARLIGHT base file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">folder</span><span class="p">,</span> <span class="n">base</span> <span class="o">=</span> <span class="n">libraries</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="s2">&quot;/data/my_lib&quot;</span><span class="p">,</span> <span class="n">spectra</span><span class="o">=</span><span class="p">[(</span><span class="n">wave</span><span class="p">,</span> <span class="n">flux1</span><span class="p">),</span> <span class="p">(</span><span class="n">wave</span><span class="p">,</span> <span class="n">flux2</span><span class="p">),</span> <span class="s2">&quot;ssp3.txt&quot;</span><span class="p">],</span>
+                               <span class="n">ages</span><span class="o">=</span><span class="p">[</span><span class="mf">1e7</span><span class="p">,</span> <span class="mf">1e9</span><span class="p">,</span> <span class="mf">1e10</span><span class="p">],</span> <span class="n">metallicities</span><span class="o">=</span><span class="p">[</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">],</span>
+                               <span class="n">mstars</span><span class="o">=</span><span class="p">[</span><span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.71</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">],</span> <span class="n">register_as</span><span class="o">=</span><span class="s2">&quot;MyLib&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../reference/modules/brainsp.libraries.html#brainsp.libraries.from_maraston" title="brainsp.libraries.from_maraston"><code class="xref py py-func docutils literal notranslate"><span class="pre">from_maraston()</span></code></a> does it for the models of Maraston (2005) and Maraston (2013) as she distributes them: one file per metallicity and IMF (e.g. <code class="docutils literal notranslate"><span class="pre">sed_M13.ssz002</span></code>; columns age in Gyr, [Z/H], wavelength, <span class="math notranslate nohighlight">\(F_\lambda\)</span> in erg s⁻¹ Å⁻¹), with the stellar-mass table for <code class="docutils literal notranslate"><span class="pre">MSTARS</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">libraries</span><span class="o">.</span><span class="n">from_maraston</span><span class="p">([</span><span class="s2">&quot;sed_M13.ssz0001&quot;</span><span class="p">,</span> <span class="s2">&quot;sed_M13.ssz001&quot;</span><span class="p">,</span> <span class="s2">&quot;sed_M13.ssz002&quot;</span><span class="p">,</span> <span class="s2">&quot;sed_M13.ssz004&quot;</span><span class="p">],</span>
+                        <span class="s2">&quot;/data/M13&quot;</span><span class="p">,</span> <span class="n">stellar_mass_file</span><span class="o">=</span><span class="s2">&quot;stellarmass.salpeter&quot;</span><span class="p">,</span>
+                        <span class="n">register_as</span><span class="o">=</span><span class="s2">&quot;M13&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The fluxes are written in <span class="math notranslate nohighlight">\(L_\odot\)</span> Å⁻¹ per solar mass, and <code class="docutils literal notranslate"><span class="pre">mass_column=&quot;alive&quot;</span></code> (the default) or <code class="docutils literal notranslate"><span class="pre">&quot;total&quot;</span></code> chooses <span class="math notranslate nohighlight">\(M_\star\)</span> of living stars only or with remnants. For any other distribution, read its spectra into arrays and pass them to <code class="docutils literal notranslate"><span class="pre">build</span></code>.</p>
+</section>
+<section id="the-libraries-used-in-this-documentation">
+<h2>The libraries used in this documentation<a class="headerlink" href="#the-libraries-used-in-this-documentation" title="Link to this heading">#</a></h2>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Library</p></th>
+<th class="head"><p>Templates</p></th>
+<th class="head"><p>Wavelengths</p></th>
+<th class="head"><p>Reaches the Lyman limit</p></th>
+<th class="head"><p>Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>BasesGM</strong></p></td>
+<td><p>84: 21 ages from 1 Myr to 12.6 Gyr × 4 metallicities</p></td>
+<td><p>3540–6996 Å</p></td>
+<td><p>no</p></td>
+<td><p>optical spectra, <code class="docutils literal notranslate"><span class="pre">spop</span></code> and <code class="docutils literal notranslate"><span class="pre">espop</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>M13</strong></p></td>
+<td><p>47 (Maraston 2013), Salpeter IMF</p></td>
+<td><p>91 Å – 160 µm</p></td>
+<td><p>yes</p></td>
+<td><p>optical to near-infrared</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>BC03</strong></p></td>
+<td><p>100 (Bruzual &amp; Charlot 2003): 25 ages from 1 Myr to 15 Gyr × 4 metallicities, Chabrier IMF</p></td>
+<td><p>91 Å – 160 µm</p></td>
+<td><p>yes</p></td>
+<td><p>the library <code class="docutils literal notranslate"><span class="pre">nespop</span></code> is validated with</p></td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="docutils literal notranslate"><span class="pre">nespop</span></code> needs a library that reaches below the Lyman limit (911.76 Å): its ionising photons set the nebular continuum. BRAIN checks this from the files and refuses <code class="docutils literal notranslate"><span class="pre">nespop</span></code> with a library that does not.</p>
+</section>
+<section id="featureless-continua">
+<h2>Featureless continua<a class="headerlink" href="#featureless-continua" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">include_power_law=True</span></code> adds featureless components for an active nucleus or hot dust. They are curves given by an equation, so BRAIN builds them from the values you give, once, and every later fit, every spaxel of a cube and every spectrum of a batch uses the same files (in <code class="docutils literal notranslate"><span class="pre">~/.brainsp/continua</span></code>):</p>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Command line</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>Name in outputs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">power_law_alphas</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--power-laws</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(F_\nu\propto\nu^{-\alpha}\)</span>, i.e. <span class="math notranslate nohighlight">\(F_\lambda\propto\lambda^{\alpha-2}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FC1.50</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blackbody_temperatures</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--blackbodies</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(B_\lambda(T)\)</span>, hot dust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BB800</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">agn_temperatures</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--agn-temperatures</span></code></p></td>
+<td><p>Cloudy’s AGN continuum (Ferland et al. 2017), big-bump temperature <span class="math notranslate nohighlight">\(T\)</span>; slopes <code class="docutils literal notranslate"><span class="pre">agn_alpha_ox</span></code>, <code class="docutils literal notranslate"><span class="pre">agn_alpha_uv</span></code>, <code class="docutils literal notranslate"><span class="pre">agn_alpha_x</span></code> (−1.4, −0.5, −1)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AGN_T1.5e5</span></code></p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">brainsp</span><span class="o">.</span><span class="n">fit_spectrum</span><span class="p">(</span><span class="s2">&quot;agn.spec&quot;</span><span class="p">,</span> <span class="n">include_power_law</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                         <span class="n">power_law_alphas</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span> <span class="n">blackbody_temperatures</span><span class="o">=</span><span class="p">[</span><span class="mi">800</span><span class="p">,</span> <span class="mi">1200</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brainsp<span class="w"> </span>fit<span class="w"> </span>agn.spec<span class="w"> </span>--agn<span class="w"> </span>--power-laws<span class="w"> </span><span class="m">1</span>.0<span class="w"> </span><span class="m">1</span>.5<span class="w"> </span>--blackbodies<span class="w"> </span><span class="m">800</span><span class="w"> </span><span class="m">1200</span>
+</pre></div>
+</div>
+<p>With none of the three given, BRAIN adds seven: power laws with <span class="math notranslate nohighlight">\(\alpha\)</span> = 0.5, 1, 1.5, 2 and Cloudy continua at <span class="math notranslate nohighlight">\(T\)</span> = 1, 1.5, 2 × 10⁵ K (a library carrying its own set in an <code class="docutils literal notranslate"><span class="pre">AGN</span></code> sub-folder keeps it). Once any is given, exactly what the three list is used. Only their summed light, <span class="math notranslate nohighlight">\(x_{\rm AGN}\)</span>, is a measurement: in the optical neighbouring components are nearly interchangeable (<a class="reference internal" href="../tutorials/agn.html"><span class="std std-doc">An active nucleus</span></a>).</p>
+</section>
+<section id="inspect-a-library">
+<h2>Inspect a library<a class="headerlink" href="#inspect-a-library" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">libraries</span><span class="o">.</span><span class="n">available</span><span class="p">()</span>             <span class="c1"># every name: registered, installed and kept</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">libraries</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;M13&quot;</span><span class="p">)</span>
+<span class="n">info</span><span class="p">[</span><span class="s2">&quot;n_ssp&quot;</span><span class="p">],</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;wavelength_min&quot;</span><span class="p">],</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;wavelength_max&quot;</span><span class="p">],</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;reaches_lyman&quot;</span><span class="p">]</span>
+<span class="n">libraries</span><span class="o">.</span><span class="n">nebular_status</span><span class="p">(</span><span class="s2">&quot;M13&quot;</span><span class="p">)</span>   <span class="c1"># can it run nespop?</span>
+</pre></div>
+</div>
+<div class="table-wrap"><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">available()</span></code></p></td>
+<td><p>the names of every library that can be used</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">info(name)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">folder</span></code>, <code class="docutils literal notranslate"><span class="pre">base_file</span></code>, <code class="docutils literal notranslate"><span class="pre">n_ssp</span></code>, <code class="docutils literal notranslate"><span class="pre">ages_yr</span></code>, <code class="docutils literal notranslate"><span class="pre">metallicities</span></code>, <code class="docutils literal notranslate"><span class="pre">agn</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelength_min</span></code>, <code class="docutils literal notranslate"><span class="pre">wavelength_max</span></code>, <code class="docutils literal notranslate"><span class="pre">reaches_lyman</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nebular_status(name)</span></code></p></td>
+<td><p>whether the library can run <code class="docutils literal notranslate"><span class="pre">nespop</span></code>, and why</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resolve(name,</span> <span class="pre">base_file)</span></code></p></td>
+<td><p>the folder and the base file a name or path stands for</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">register</span></code>, <code class="docutils literal notranslate"><span class="pre">unregister</span></code>, <code class="docutils literal notranslate"><span class="pre">registered</span></code></p></td>
+<td><p>add, forget and list named libraries</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">from_maraston</span></code></p></td>
+<td><p>write a library from spectra, or from Maraston’s files</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>On the command line: <code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">libraries</span></code> lists them, <code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">libraries</span> <span class="pre">info</span> <span class="pre">M13</span></code> describes one.</p>
+</section>
+<section id="resolution">
+<h2>Resolution<a class="headerlink" href="#resolution" title="Link to this heading">#</a></h2>
+<p>The templates’ resolution matters for every dispersion BRAIN reports. BRAIN reads it from the template files’ headers where they state it; otherwise give it as <code class="docutils literal notranslate"><span class="pre">library_resolution</span></code> (a FWHM in Å, or <code class="docutils literal notranslate"><span class="pre">&quot;45</span> <span class="pre">km/s&quot;</span></code> as a constant velocity dispersion). Without it, <span class="math notranslate nohighlight">\(\sigma_\star\)</span> is reported as an observed dispersion only (<a class="reference internal" href="../science/emission-lines.html"><span class="std std-doc">Emission lines and resolution</span></a>).</p>
+</section>
+</section>
+
+      </div>
+      <nav class="pager" aria-label="Previous and next page">
+        <a class="pager-link prev" href="masks.html"><span class="pager-dir">← Previous</span><span class="pager-title">Wavelength masks</span></a>
+        <a class="pager-link next" href="mock.html"><span class="pager-dir">Next →</span><span class="pager-title">Mock data</span></a>
+      </nav>
+      <footer class="page-foot">
+        <p>BRAIN · Suresh Parekh, UFRGS (<a href="https://www.if.ufrgs.br/~riffel/saffary/index.html">SAFFARY group</a>) · Last built 04 November 2026</p>
+      </footer>
+    </article>
+    <aside class="onpage" aria-label="On this page">
+      <p class="onpage-title">On this page</p>
+      <ul data-onpage></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="search-modal" data-search-modal hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" data-search-input>
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" data-search-results></ul>
+    <p class="search-hint" data-search-hint>Type to search page titles, section headings and words.</p>
+  </div>
+</div>
+<script>window.BRAIN_TABS = {"start/": "Get started", "gui/": "Interface", "python/": "Python", "tutorials/": "Tutorials", "science/": "Science", "reference/": "Reference", "about": "About" };</script>
+<script>window.BRAIN_ROOT = "../"; window.BRAIN_SEARCH_INDEX = "../searchindex.js"; window.BRAIN_SEARCH_PAGE = "../search.html";</script>
+<script src="../_static/brain.js?v=6be4cd74" defer></script>
+  </body>
+</html>

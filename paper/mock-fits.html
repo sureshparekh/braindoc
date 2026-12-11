@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>The mock data · BRAIN documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/fonts/fonts.css?v=270d326a" />
+    <link rel="stylesheet" type="text/css" href="../_static/brain.css?v=46aa853c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-brain.css?v=a97f3c42" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=a12e3537"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="BRAIN and STARLIGHT on JWST" href="jwst.html" />
+    <link rel="prev" title="How BRAIN is built" href="workflow.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* the theme before the first paint: the reader's choice, else the system */
+  (function () {
+    try {
+      var t = localStorage.getItem("brain-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" type="image/png" href="../_static/favicon.png">
+  </head><body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+    </button>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../_static/brain-logo.png" alt="BRAIN" width="103" height="96">
+      <span class="brand-docs">Docs</span>
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="../start/index.html">Get started</a>
+    <a class="tab" href="../gui/index.html">Interface</a>
+    <a class="tab" href="../python/index.html">Python</a>
+    <a class="tab" href="../tutorials/index.html">Tutorials</a>
+    <a class="tab" href="../science/index.html">Science</a>
+    <a class="tab" href="../reference/index.html">Reference</a>
+    <a class="tab" href="../about.html">About</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="search-btn" type="button" data-search-open aria-label="Search the documentation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span class="search-label">Search</span>
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </button>
+    <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Colour theme: follows the system">
+      <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+      <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="gh-btn" href="https://github.com/sureshparekh/braindoc" aria-label="The documentation on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="frame">
+  <aside class="sidebar" data-sidebar aria-label="Pages of this section">
+    <nav>
+      <div class="sidebar-tabs">
+        <a class="sidebar-tab" href="../start/index.html">Get started</a>
+        <a class="sidebar-tab" href="../gui/index.html">Interface</a>
+        <a class="sidebar-tab" href="../python/index.html">Python</a>
+        <a class="sidebar-tab" href="../tutorials/index.html">Tutorials</a>
+        <a class="sidebar-tab" href="../science/index.html">Science</a>
+        <a class="sidebar-tab" href="../reference/index.html">Reference</a>
+        <a class="sidebar-tab" href="../about.html">About</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+  <main id="main" class="page">
+    <article class="article">
+      <div class="body" role="main">
+        <section class="tex2jax_ignore mathjax_ignore" id="the-mock-data">
+<h1>The mock data<a class="headerlink" href="#the-mock-data" title="Link to this heading">#</a></h1>
+<p>The mock data are those <code class="docutils literal notranslate"><span class="pre">brainsp</span> <span class="pre">examples</span></code> writes (<a class="reference internal" href="../functions/mock.write_examples.html"><span class="std std-doc">brainsp.mock.write_examples</span></a>): spectra and a 16 × 16 datacube built from the BasesGM templates by a forward model written independently of the fitter, with Gaussian noise and the input values stored beside each file. The spectra have S/N = 100 at 5500 Å, are sampled as MaNGA spectra (<span class="math notranslate nohighlight">\(\Delta\log_{10}\lambda = 10^{-4}\)</span>, 69 km s⁻¹ per pixel), cover 3600–7150 Å at rest and are fitted over 3700–6900 Å. For the nebular mode, a starburst was built in addition from the BC03 models, whose Balmer lines and nebular continuum are those of the ionising photons of its own populations in Case B, with the nebular continuum of PyNeb (Luridiana et al. 2015) for <span class="math notranslate nohighlight">\(T_e = 10^4\)</span> K and <span class="math notranslate nohighlight">\(n_e = 100\)</span> cm⁻³, from 3400 Å. The same construction is available as a script, <a class="reference download internal" download="" href="../_downloads/68f9d2d353b34ddc859395535943b618/demo_starburst.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">demo_starburst.py</span></code></span></a> (<a class="reference internal" href="../usecases/young-stars.html"><span class="std std-doc">Are there young stars?</span></a>). All fits used the default settings unless stated otherwise.</p>
+<section id="the-three-fitting-modes">
+<h2>The three fitting modes<a class="headerlink" href="#the-three-fitting-modes" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id1">
+<img alt="Fits of three mock spectra, one per mode, with zooms and residuals." src="../_images/fig_fits.png" />
+<figcaption>
+<p><span class="caption-text">Fits of mock spectra in the three modes: (a) an old population in <code class="docutils literal notranslate"><span class="pre">spop</span></code>, (b) an old host with Seyfert-like emission lines in <code class="docutils literal notranslate"><span class="pre">espop</span></code> and (c) a starburst in <code class="docutils literal notranslate"><span class="pre">nespop</span></code>. Each panel shows the mock spectrum, the total model and its components, normalised at <span class="math notranslate nohighlight">\(\lambda_0\)</span>, with zooms on absorption and emission features and, below, the residual <span class="math notranslate nohighlight">\(f-M\)</span>. In (a) the SSPs are the whole model and coincide with it; in the Balmer-jump zoom of (c), the gap between the SSPs and the total model blueward of 3646 Å is the nebular continuum.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Each value recovered by BRAIN is followed, in brackets, by the true value the mock was built with.</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">spop</span></code></strong>, an old metal-rich population (12.6, 8.9 and 5 Gyr): <span class="math notranslate nohighlight">\(v_\star\)</span> = 149.1 (150) km s⁻¹, <span class="math notranslate nohighlight">\(\sigma_\star\)</span> = 198.8 (200) km s⁻¹, <span class="math notranslate nohighlight">\(A_V\)</span> = 0.207 (0.20) mag, <span class="math notranslate nohighlight">\(\langle\log t\rangle_L\)</span> = 9.99 (9.98).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">espop</span></code></strong>, an old host with Seyfert-like emission lines: <span class="math notranslate nohighlight">\(A_V\)</span> = 0.304 (0.30) mag, <span class="math notranslate nohighlight">\(\sigma_\star\)</span> = 179.1 (180) km s⁻¹, <span class="math notranslate nohighlight">\(v_g\)</span> = −32.7 (−30) km s⁻¹, <span class="math notranslate nohighlight">\(\sigma_g\)</span> = 247.8 (250) km s⁻¹.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">nespop</span></code></strong>, a starburst of 5 Myr, 300 Myr and 10 Gyr populations with 12, 38 and 50 per cent of the light and an H<span class="math notranslate nohighlight">\(\alpha\)</span> equivalent width of about 28 Å, fitted with BC03 from 3450 Å: <span class="math notranslate nohighlight">\(v_\star\)</span> = 19.3 (20) km s⁻¹, <span class="math notranslate nohighlight">\(\sigma_\star\)</span> = 68.8 (70) km s⁻¹, <span class="math notranslate nohighlight">\(A_V\)</span> = 0.295 (0.30) mag, <span class="math notranslate nohighlight">\(\langle\log t\rangle_L\)</span> = 9.00 (9.02), and 12.2 (12) per cent of the light in populations younger than 20 Myr. The nebular continuum, predicted from the ionising photons of the fitted populations with no free amplitude, is within 1 per cent of the true one across the fitted range, and the H<span class="math notranslate nohighlight">\(\beta\)</span> flux predicted from these photons agrees with the measured one to 0.1 per cent.</p></li>
+</ul>
+<p>The residuals are consistent with the noise in the three fits (<span class="math notranslate nohighlight">\(\chi^2/N\)</span> = 0.99, 0.99 and 0.96).</p>
+</section>
+<section id="a-datacube">
+<h2>A datacube<a class="headerlink" href="#a-datacube" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id2">
+<img alt="The megacube of the mock datacube: maps, one spaxel's fit and its star formation history." src="../_images/fig_cube.png" />
+<figcaption>
+<p><span class="caption-text">The megacube written for the mock datacube. (a) The flux at <span class="math notranslate nohighlight">\(\lambda_0\)</span>, and (b) the fit of the marked spaxel, in the star-forming ring, with its stellar and gas components. (c)–(e) Zooms on the Ca II H and K absorption lines and on H<span class="math notranslate nohighlight">\(\beta\)</span>+[O III] and H<span class="math notranslate nohighlight">\(\alpha\)</span>+[N II]+[S II], and (f) the star formation rate of the spaxel against age, as a fraction of the mass it formed per year. (g)–(j) The stellar velocity and dispersion, the extinction and the light-weighted mean age. (k)–(n) Where H<span class="math notranslate nohighlight">\(\alpha\)</span> is detected at S/N ≥ 3, the H<span class="math notranslate nohighlight">\(\alpha\)</span> flux, the gas velocity, the star formation rate averaged over the last 100 Myr for a distance of 85.7 Mpc, and the [N II] BPT class. Only the 172 spaxels with continuum S/N &gt; 3 were fitted.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The mock datacube is a 16 × 16 MaNGA-like cube at <span class="math notranslate nohighlight">\(z = 0.02\)</span>: a rotating disc around an old bulge, with a dusty star-forming ring and a Seyfert-like nucleus, whose continuum S/N falls from 58 at the centre to 3 at the edge (<a class="reference internal" href="../functions/mock.cube_truth.html"><span class="std std-doc">brainsp.mock.cube_truth</span></a>). It was fitted in <code class="docutils literal notranslate"><span class="pre">espop</span></code> over the 172 spaxels with S/N &gt; 3. Against the input maps, the stellar velocity is recovered with a correlation coefficient of 0.998 and a scatter of 6.1 km s⁻¹, <span class="math notranslate nohighlight">\(A_V\)</span> with 0.06 mag and <span class="math notranslate nohighlight">\(\langle\log t\rangle_L\)</span> with 0.08 dex, with median offsets of 0.1 km s⁻¹, −0.004 mag and −0.014 dex; <span class="math notranslate nohighlight">\(\sigma_\star\)</span> is 6 km s⁻¹ low, with a scatter of 12 km s⁻¹.</p>
+<p><a class="reference internal" href="../tutorials/datacube.html"><span class="std std-doc">A datacube</span></a> runs the same fit step by step.</p>
+</section>
+</section>
+
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><span></span>
+      </nav>
+      <footer class="page-foot">
+        <p>BRAIN · Suresh Parekh, UFRGS (<a href="https://www.if.ufrgs.br/~riffel/saffary/index.html">SAFFARY group</a>) · Last built 10 December 2026</p>
+      </footer>
+    </article>
+    <aside class="onpage" aria-label="On this page">
+      <p class="onpage-title">On this page</p>
+      <ul data-onpage></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="search-modal" data-search-modal hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" data-search-input>
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" data-search-results></ul>
+    <p class="search-hint" data-search-hint>Type to search page titles, section headings and words.</p>
+  </div>
+</div>
+<script>window.BRAIN_TABS = {"start/": "Get started", "gui/": "Interface", "python/": "Python", "tutorials/": "Tutorials", "science/": "Science", "reference/": "Reference", "about": "About" };</script>
+<script>window.BRAIN_ROOT = "../"; window.BRAIN_SEARCH_INDEX = "../searchindex.js"; window.BRAIN_SEARCH_PAGE = "../search.html";</script>
+<script src="../_static/brain.js?v=6be4cd74" defer></script>
+  </body>
+</html>
