@@ -1,0 +1,7 @@
+  note: 1 of 48 requested (age, Z) combinations do not exist in this library; fitting with the 47 that do.
+index       data  BasesGM      M13   (M13 - BasesGM)/mean
+Hbeta      1.645    1.585    1.501     -5.4%
+Mgb        3.621    3.757    1.773    -71.7%
+Fe5270     3.116    3.010    2.530    -17.3%
+BasesGM  <log t>_L = 9.99, A_V = 0.207, chi2/N = 0.987
+M13      <log t>_L = 9.92, A_V = 0.187, chi2/N = 12.663

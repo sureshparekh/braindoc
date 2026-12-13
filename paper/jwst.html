@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>BRAIN and STARLIGHT on JWST · BRAIN documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/fonts/fonts.css?v=270d326a" />
+    <link rel="stylesheet" type="text/css" href="../_static/brain.css?v=46aa853c" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments-brain.css?v=a97f3c42" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <script src="../_static/documentation_options.js?v=a12e3537"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
+    <link rel="prev" title="The mock data" href="mock-fits.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* the theme before the first paint: the reader's choice, else the system */
+  (function () {
+    try {
+      var t = localStorage.getItem("brain-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" type="image/png" href="../_static/favicon.png">
+  </head><body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" data-nav-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+    </button>
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../_static/brain-logo.png" alt="BRAIN" width="103" height="96">
+      <span class="brand-docs">Docs</span>
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab" href="../start/index.html">Get started</a>
+    <a class="tab" href="../gui/index.html">Interface</a>
+    <a class="tab" href="../python/index.html">Python</a>
+    <a class="tab" href="../tutorials/index.html">Tutorials</a>
+    <a class="tab" href="../science/index.html">Science</a>
+    <a class="tab" href="../reference/index.html">Reference</a>
+    <a class="tab" href="../about.html">About</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="search-btn" type="button" data-search-open aria-label="Search the documentation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span class="search-label">Search</span>
+      <kbd>Ctrl</kbd><kbd>K</kbd>
+    </button>
+    <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Colour theme: follows the system">
+      <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+      <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="gh-btn" href="https://github.com/sureshparekh/braindoc" aria-label="The documentation on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6 0-.6 0-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.2.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="frame">
+  <aside class="sidebar" data-sidebar aria-label="Pages of this section">
+    <nav>
+      <div class="sidebar-tabs">
+        <a class="sidebar-tab" href="../start/index.html">Get started</a>
+        <a class="sidebar-tab" href="../gui/index.html">Interface</a>
+        <a class="sidebar-tab" href="../python/index.html">Python</a>
+        <a class="sidebar-tab" href="../tutorials/index.html">Tutorials</a>
+        <a class="sidebar-tab" href="../science/index.html">Science</a>
+        <a class="sidebar-tab" href="../reference/index.html">Reference</a>
+        <a class="sidebar-tab" href="../about.html">About</a>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" data-nav-close></div>
+  <main id="main" class="page">
+    <article class="article">
+      <div class="body" role="main">
+        <section class="tex2jax_ignore mathjax_ignore" id="brain-and-starlight-on-jwst">
+<h1>BRAIN and STARLIGHT on JWST<a class="headerlink" href="#brain-and-starlight-on-jwst" title="Link to this heading">#</a></h1>
+<p>The paper compares BRAIN with STARLIGHT (Cid Fernandes et al. 2005) on the NIRSpec IFU cubes of three galaxies, 3C 293, CGCG 012-070 and NGC 3884, analysed by Riffel et al. (2026). This page shows every figure of that comparison; the paper keeps the last one.</p>
+<section id="the-set-up">
+<h2>The set-up<a class="headerlink" href="#the-set-up" title="Link to this heading">#</a></h2>
+<p>Both codes used the set-up Riffel et al. (2026) used for the stellar populations, which they fitted with STARLIGHT run on every spaxel by the urutau wrapper (Riffel et al. 2023): the 47 SSPs of Maraston (2005, 2013) with three power laws and seven blackbodies of 700–1400 K for the AGN and its hot dust, the law of Cardelli et al. (1989), 15 700–23 500 Å, the same wavelength mask, <span class="math notranslate nohighlight">\(-1 \le A_V \le 2\)</span>, the same kinematic limits, 2σ clipping and the spaxels with S/N &gt; 5. BRAIN fits the data’s own pixels and reads the templates as bins, as STARLIGHT does. The comparison uses the 1196, 1210 and 1139 spaxels fitted by both codes.</p>
+</section>
+<section id="the-maps">
+<h2>The maps<a class="headerlink" href="#the-maps" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id1">
+<img alt="Maps of sigma*, A_V, the mean ages and the hot dust from STARLIGHT and BRAIN for three galaxies." src="../_images/jwst_benchmark.png" />
+<figcaption>
+<p><span class="caption-text">BRAIN and STARLIGHT on the NIRSpec cubes of (a) 3C 293, (b) CGCG 012-070 and (c) NGC 3884, with the same templates, mask and limits. For each galaxy, maps of <span class="math notranslate nohighlight">\(\sigma_\star\)</span>, <span class="math notranslate nohighlight">\(A_V\)</span>, the light- and mass-weighted mean ages and the light of the hot-dust blackbodies from STARLIGHT (upper row) and BRAIN (lower row), over the spaxels fitted by both, on colour scales common to the two rows.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The two codes show the same structures in the three galaxies: the dust lanes of 3C 293 and CGCG 012-070, with the younger light and the hot dust along them, and the compact young, dusty nucleus of NGC 3884.</p>
+</section>
+<section id="spaxel-by-spaxel">
+<h2>Spaxel by spaxel<a class="headerlink" href="#spaxel-by-spaxel" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id2">
+<img alt="One-to-one comparison of sigma*, x_old, A_V, mean age and hot dust between BRAIN and STARLIGHT, with histograms of the differences." src="../_images/jwst_one2one.png" />
+<figcaption>
+<p><span class="caption-text">Each quantity of BRAIN against STARLIGHT, spaxel by spaxel, for the three galaxies (top, with the 1:1 line), and the distribution of the differences, BRAIN − STARLIGHT, as the percentage of each galaxy’s spaxels in each bin (bottom). Each panel gives the median difference <span class="math notranslate nohighlight">\(\tilde\Delta\)</span> and the robust scatter <span class="math notranslate nohighlight">\(\sigma_{\rm MAD}\)</span> = 1.4826 × the median absolute deviation.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Over the three galaxies, the median absolute differences are 10–11 km s⁻¹ in <span class="math notranslate nohighlight">\(\sigma_\star\)</span>, 10–19 km s⁻¹ in <span class="math notranslate nohighlight">\(v_\star\)</span>, 0.02–0.03 mag in <span class="math notranslate nohighlight">\(A_V\)</span>, 0.04–0.06 dex in <span class="math notranslate nohighlight">\(\langle\log t\rangle_L\)</span>, 0.02–0.03 dex in <span class="math notranslate nohighlight">\(\langle\log t\rangle_M\)</span> and at most 3 per cent of the light in each age bin. The mean deviations of the fits are comparable (1.58 and 1.51 per cent for 3C 293). BRAIN gives the hot dust somewhat more light: a median of 2.6 per cent in 3C 293 and 0.6 per cent in NGC 3884, against 0 for STARLIGHT.</p>
+</section>
+<section id="the-equivalent-widths-of-the-fitted-spectra">
+<h2>The equivalent widths of the fitted spectra<a class="headerlink" href="#the-equivalent-widths-of-the-fitted-spectra" title="Link to this heading">#</a></h2>
+<p>The maps compare what the two codes derive from their fits. To compare the fitted spectra themselves, the equivalent widths of the near-infrared absorption indices of Riffel et al. (2019) were measured on the best-fit spectrum of each code, in every spaxel. Five of their indices lie inside the fitted range of the three cubes: CO 1.6b, Mg I 1.7 µm, Na I 2.20 µm, Ca I 2.26 µm and Mg I 2.28 µm. Each equivalent width is measured against a straight pseudo-continuum through the mean fluxes of two side bands,</p>
+<div class="math notranslate nohighlight">
+\[ \mathrm{EW} = \int_{\rm feature} \left(1 - \frac{F_\lambda}{C_\lambda}\right) d\lambda, \qquad C_\lambda = \bar F_{\rm b} + (\bar F_{\rm r} - \bar F_{\rm b})\,\frac{\lambda - \lambda_{\rm b}}{\lambda_{\rm r} - \lambda_{\rm b}}, \]</div>
+<p>with <span class="math notranslate nohighlight">\(\bar F_{\rm b}\)</span>, <span class="math notranslate nohighlight">\(\bar F_{\rm r}\)</span> the mean fluxes in the blue and red bands and <span class="math notranslate nohighlight">\(\lambda_{\rm b}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{\rm r}\)</span> their centres. The bands are those of Riffel et al. (2019), Table 5.</p>
+<figure class="align-default" id="id3">
+<img alt="Equivalent widths of five near-infrared indices from BRAIN and STARLIGHT fits, with Bland-Altman panels, histograms and per-index summaries." src="../_images/jwst_ew.png" />
+<figcaption>
+<p><span class="caption-text">Equivalent widths measured on the best-fit spectra of BRAIN and STARLIGHT in every spaxel fitted by both codes, for (a) 3C 293, (b) CGCG 012-070 and (c) NGC 3884; the colours mark the indices. In each of (a)–(c), the upper panel compares the two equivalent widths with the 1:1 line, with the median <span class="math notranslate nohighlight">\(\tilde\Delta\)</span> and the 16–84 per cent range of their relative difference; the lower panel shows the relative difference, (BRAIN − STARLIGHT)/mean, against their mean (a Bland–Altman diagram), with the 1σ uncertainty of an equivalent width measured on data of S/N = 50 (dashed) and 100 (dotted). Relative differences beyond ±60 per cent are drawn at the edge. (d) The distribution of the relative differences of all indices, per galaxy, with the medians (dashed). (e) The median and 16–84 per cent range of the relative difference per index and galaxy.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>How to read it.</strong> A Bland–Altman diagram (Bland &amp; Altman 1986) plots the difference of two measurements against their mean: points on the zero line agree, a systematic offset shifts them off it, and a scatter that grows towards small means shows that a relative difference is dominated by the smallness of the quantity rather than by disagreement. The curves give the uncertainty of an equivalent width measured on real data, <span class="math notranslate nohighlight">\(\sigma_{\rm EW} = \sqrt{W\,\Delta\lambda}/({\rm S/N})\)</span> for a feature of width <span class="math notranslate nohighlight">\(W\)</span> sampled with pixels of <span class="math notranslate nohighlight">\(\Delta\lambda\)</span> = 3.87 Å, relative to the equivalent width: differences inside them could not be detected in data of that quality.</p>
+<p><strong>What it shows.</strong> Over all indices, the median relative difference between BRAIN and STARLIGHT is −0.4, −0.7 and −0.5 per cent for 3C 293, CGCG 012-070 and NGC 3884, with 16–84 per cent ranges of [−17, +15], [−15, +9] and [−7, +7] per cent. The two strongest indices in the fits, Na I 2.20 and Ca I 2.26 µm (0.8–1.1 Å), agree to better than 1.4 per cent in the median, with 16–84 per cent ranges within ±10 per cent. The larger relative scatter of CO 1.6b, Mg I 1.7 and Mg I 2.28 µm comes from their small equivalent widths in the fits (|EW| ≲ 0.4 Å). In absolute terms, the median differences are 0.004–0.05 Å for every index and galaxy, below the 0.15 Å uncertainty of an equivalent width measured at S/N = 100. The two codes therefore produce the same model spectra, absorption line by absorption line.</p>
+<p><strong>What it does not show.</strong> Both fits use the same templates, so this compares the codes, not the templates. The atomic lines of these M13 models are weaker than those of the observed spectra (for example Mg I 1.7 µm, about 0.1 Å in the fits): no fit with this library, by either code, reproduces them, and an index measured on such a fit describes the templates as much as the galaxy. <a class="reference internal" href="../usecases/indices-on-fits.html"><span class="std std-doc">Absorption indices on fitted spectra</span></a> shows the same measurement on mock data, with a library that cannot reproduce Mgb.</p>
+</section>
+<section id="speed-and-repeatability">
+<h2>Speed and repeatability<a class="headerlink" href="#speed-and-repeatability" title="Link to this heading">#</a></h2>
+<p>STARLIGHT took 31 s per spaxel on one core of the workstation of <a class="reference internal" href="workflow.html"><span class="std std-doc">How BRAIN is built</span></a> (12 spaxels of 3C 293, same configuration), against 0.9 core-seconds for BRAIN: a cube of 1386 spaxels takes about 23 min with STARLIGHT on 32 cores and 41 s with BRAIN. STARLIGHT’s simulated annealing is stochastic: fitting the same 12 spaxels again changed <span class="math notranslate nohighlight">\(A_V\)</span> by up to 0.47 mag, <span class="math notranslate nohighlight">\(v_\star\)</span> by up to 104 km s⁻¹ and <span class="math notranslate nohighlight">\(\sigma_\star\)</span> by up to 17 km s⁻¹ (medians 0.01 mag, 1.6 and 1.9 km s⁻¹), whereas BRAIN, run again on the three cubes a month later with a newer version, reproduced every map to <span class="math notranslate nohighlight">\(3\times10^{-14}\)</span>. BRAIN also returns a formal uncertainty for every spaxel at no extra cost and, in <code class="docutils literal notranslate"><span class="pre">espop</span></code>, fits in the same run the emission lines that STARLIGHT masks and that otherwise need a second code.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Bland J. M., Altman D. G., 1986, Lancet, 327, 307</p></li>
+<li><p>Cardelli J. A., Clayton G. C., Mathis J. S., 1989, ApJ, 345, 245</p></li>
+<li><p>Cid Fernandes R., et al., 2005, MNRAS, 358, 363</p></li>
+<li><p>Maraston C., 2005, MNRAS, 362, 799</p></li>
+<li><p>Maraston C., 2013, IAU Symp. 295, 272</p></li>
+<li><p>Riffel R., et al., 2019, MNRAS, 486, 3228</p></li>
+<li><p>Riffel R., et al., 2023, MNRAS, 524, 5640</p></li>
+<li><p>Riffel R., et al., 2026, ApJ, 1005 (Blowing Star Formation Away in AGN Hosts V)</p></li>
+</ul>
+</section>
+</section>
+
+      </div>
+      <nav class="pager" aria-label="Previous and next page"><span></span>
+      </nav>
+      <footer class="page-foot">
+        <p>BRAIN · Suresh Parekh, UFRGS (<a href="https://www.if.ufrgs.br/~riffel/saffary/index.html">SAFFARY group</a>) · Last built 10 December 2026</p>
+      </footer>
+    </article>
+    <aside class="onpage" aria-label="On this page">
+      <p class="onpage-title">On this page</p>
+      <ul data-onpage></ul>
+    </aside>
+  </main>
+</div>
+
+<div class="search-modal" data-search-modal hidden>
+  <div class="search-backdrop" data-search-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input type="search" placeholder="Search the documentation" autocomplete="off" spellcheck="false" data-search-input>
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="search-results" data-search-results></ul>
+    <p class="search-hint" data-search-hint>Type to search page titles, section headings and words.</p>
+  </div>
+</div>
+<script>window.BRAIN_TABS = {"start/": "Get started", "gui/": "Interface", "python/": "Python", "tutorials/": "Tutorials", "science/": "Science", "reference/": "Reference", "about": "About" };</script>
+<script>window.BRAIN_ROOT = "../"; window.BRAIN_SEARCH_INDEX = "../searchindex.js"; window.BRAIN_SEARCH_PAGE = "../search.html";</script>
+<script src="../_static/brain.js?v=6be4cd74" defer></script>
+  </body>
+</html>
